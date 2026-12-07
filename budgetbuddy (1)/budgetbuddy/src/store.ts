@@ -1,0 +1,13 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+export type Freq='monthly'|'biweekly'|'weekly'|'daily';
+export type Income={id:string;label:string;amount:number;freq:Freq};
+export type Due={id:string;title:string;amount:number;date:string;kind:string;notif?:string[]};
+export type Goal={id:string;name:string;target:number;saved:number};
+export type Txn={id:string;smsId?:string;amount:number;type:'in'|'out';desc:string;date:number};
+export type State={onboarded:boolean;employed:boolean;incomes:Income[];dues:Due[];goals:Goal[];txns:Txn[];lastSms:number};
+export const empty:State={onboarded:false,employed:false,incomes:[],dues:[],goals:[],txns:[],lastSms:0};
+const K='bb_state_v1';
+export const load=async():Promise<State>=>{try{const r=await AsyncStorage.getItem(K);return r?{...empty,...JSON.parse(r)}:empty}catch{return empty}};
+export const save=(s:State)=>AsyncStorage.setItem(K,JSON.stringify(s));
+export const uid=()=>Math.random().toString(36).slice(2,10);
+export const monthly=(i:Income)=>i.amount*{monthly:1,biweekly:26/12,weekly:52/12,daily:26}[i.freq];
