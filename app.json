@@ -1,0 +1,1 @@
+{"expo":{"name":"BudgetBuddy","slug":"budgetbuddy","version":"1.0.0","orientation":"portrait","android":{"package":"com.akmal.budgetbuddy","permissions":["READ_SMS","RECEIVE_SMS","POST_NOTIFICATIONS"]},"plugins":["expo-notifications","expo-dev-client"]}}
